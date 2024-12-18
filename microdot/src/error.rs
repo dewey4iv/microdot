@@ -1,6 +1,7 @@
 use core::array::TryFromSliceError;
 use core::str::Utf8Error;
 
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
 #[derive(Debug, PartialEq)]
 pub struct Error {
     pub kind: ErrorKind,
@@ -32,6 +33,7 @@ impl Error {
     }
 }
 
+#[cfg_attr(feature = "defmt", derive(defmt::Format))]
 #[derive(Debug, PartialEq)]
 pub enum ErrorKind {
     InvalidLength,
