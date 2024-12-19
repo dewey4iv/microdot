@@ -42,14 +42,14 @@ impl Serialize for &[u8] {
             return Err(MicrodotError::invalid_length());
         }
 
-        let mut offset = 0;
+        let mut bytes_written = 0;
 
         for byte in self.iter() {
-            buf[offset] = *byte;
-            offset += 1;
+            buf[bytes_written] = *byte;
+            bytes_written += 1;
         }
 
-        Ok(offset)
+        Ok(bytes_written)
     }
 }
 

@@ -62,10 +62,10 @@ mod tests {
                 let buf = &buf[offset + HEADER_SIZE..offset + HEADER_SIZE + header.size];
 
                 match header.id {
-                    0 => {
+                    1 => {
                         name = Some(<&str>::deserialize(buf)?);
                     }
-                    1 => {
+                    2 => {
                         age = Some(u16::deserialize(buf)?);
                     }
                     _ => return Err(MicrodotError::unknown_id(header.id)),
@@ -88,7 +88,7 @@ mod tests {
 
     #[test]
     fn it_should_deserialize() {
-        let buf = &[0, 0, 4, 110, 97, 109, 101, 1, 0, 2, 0, 37];
+        let buf = &[1, 0, 4, 110, 97, 109, 101, 2, 0, 2, 0, 37];
 
         match Simple::deserialize(buf) {
             Ok(simple) => {
