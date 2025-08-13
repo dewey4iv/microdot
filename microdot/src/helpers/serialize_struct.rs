@@ -22,6 +22,8 @@ impl<'a> SerializeStructHelper<'a> {
     }
 
     pub fn serialize_fields(&mut self, fields: &[&dyn Serialize]) -> Result<usize, Error> {
+        let starting_offset = self.offset;
+
         for field in fields.iter() {
             let buf = &mut self.buf[self.offset..];
 
@@ -47,7 +49,7 @@ impl<'a> SerializeStructHelper<'a> {
             self.offset += bytes_written;
         }
 
-        Ok(self.offset)
+        Ok(self.offset - starting_offset)
     }
 
     pub fn serialize_field(&mut self, field: &dyn Serialize) -> Result<usize, Error> {
